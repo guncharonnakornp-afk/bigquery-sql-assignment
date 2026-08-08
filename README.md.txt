@@ -15,7 +15,7 @@ WHERE gender = 'F'
 ORDER BY count DESC
 LIMIT 10;
 ```
-* **Result:** `[Insert Screenshot or Copy-Pasted Text Output Here]`
+* **Result:** `https://1drv.ms/i/c/a8a3055b2086caac/IQDMpZH2XfA-SbBSUiooRoJ2AcYnyVUl1pzkm9eVhZMHaAs?e=SVZRtO`
 
 ---
 
@@ -26,7 +26,7 @@ SELECT gender, COUNT(name) AS unique_names_count, SUM(count) AS total_births
 FROM `babynames.names_2014`
 GROUP BY gender;
 ```
-* **Result:** `[Insert Screenshot or Copy-Pasted Text Output Here]`
+* **Result:** `https://1drv.ms/i/c/a8a3055b2086caac/IQBkPxEO7jGETJOvHh0K8_OaASYfMDJ0HN4XGYCcqT9HAQ4?e=dxnCQZ`
 
 ---
 
@@ -39,7 +39,7 @@ GROUP BY name
 HAVING COUNT(DISTINCT gender) = 2
 ORDER BY name ASC;
 ```
-* **Result:** `[Insert Screenshot or Copy-Pasted Text Output Here]`
+* **Result:** `[https://1drv.ms/i/c/a8a3055b2086caac/IQBnsLGChX8WR6psY_fCydIrAWu_9OOHpejOumc8DmaH15Y?e=yC9QXe]`
 
 ---
 
@@ -51,7 +51,7 @@ FROM `bigquery-public-data.samples.natality`
 GROUP BY year
 ORDER BY year DESC;
 ```
-* **Result:** `[Insert Screenshot or Copy-Pasted Text Output Here]`
+* **Result:** `[https://1drv.ms/i/c/a8a3055b2086caac/IQBJ6LlFkTnzTY7bATLfOI-VAcGEHxH_7Fx3KHAOdRgYqmY?e=4CPWbr]`
 
 ---
 
@@ -65,7 +65,7 @@ GROUP BY state
 ORDER BY record_count DESC
 LIMIT 10;
 ```
-* **Result:** `[Insert Screenshot or Copy-Pasted Text Output Here]`
+* **Result:** `[https://1drv.ms/i/c/a8a3055b2086caac/IQBidWDUpkRMRJOsrq8GwPZBAQYnJS_rKo3-i8RSSFg4KlM?e=U9IslL]`
 
 ---
 
