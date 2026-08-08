@@ -1,0 +1,31 @@
+import os
+from google.cloud import bigquery
+
+def run_analysis():
+    # Initialize BigQuery client
+    client = bigquery.Client()
+
+    query = """
+        SELECT 
+            gender, 
+            COUNT(name) AS unique_names_count, 
+            SUM(count) AS total_births
+        FROM `babynames.names_2014`
+        GROUP BY gender;
+    """
+    
+    print("Executing BigQuery job...")
+    query_job = client.query(query)
+    results = query_job.result()
+
+    print("\n[Result from babynames.names_2014]")
+    print(f"{'Gender':<8} | {'Unique Names':<12} | {'Total Births':<12}")
+    print("-" * 40)
+    for row in results:
+        print(f"{row.gender:<8} | {row.unique_names_count:<12,} | {row.total_births:<12,}")
+
+if __name__ == "__main__":
+    try:
+        run_analysis()
+    except Exception as e:
+        print(f"Error executing script: {e}")

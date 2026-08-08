@@ -1,0 +1,84 @@
+-- ==========================================
+-- SQL Assignment: BigQuery (GSP072)
+-- ==========================================
+
+-- Question 1: [babynames] Top 10 popular female names and their counts
+SELECT 
+    name, 
+    count
+FROM 
+    `babynames.names_2014`
+WHERE 
+    gender = 'F'
+ORDER BY 
+    count DESC
+LIMIT 10;
+
+
+-- Question 2: [babynames] Total unique names and total count grouped by gender
+SELECT 
+    gender, 
+    COUNT(name) AS unique_names_count, 
+    SUM(count) AS total_births
+FROM 
+    `babynames.names_2014`
+GROUP BY 
+    gender;
+
+
+-- Question 3: [babynames] Find unisex names (names appearing as both M and F)
+SELECT 
+    name
+FROM 
+    `babynames.names_2014`
+GROUP BY 
+    name
+HAVING 
+    COUNT(DISTINCT gender) = 2
+ORDER BY 
+    name ASC;
+
+
+-- Question 4: [natality] Average birth weight (weight_pounds) by year
+SELECT 
+    year, 
+    ROUND(AVG(weight_pounds), 2) AS avg_weight_pounds
+FROM 
+    `bigquery-public-data.samples.natality`
+GROUP BY 
+    year
+ORDER BY 
+    year DESC;
+
+
+-- Question 5: [natality] Top 10 states with the highest number of records
+SELECT 
+    state, 
+    COUNT(*) AS record_count
+FROM 
+    `bigquery-public-data.samples.natality`
+WHERE 
+    state IS NOT NULL
+GROUP BY 
+    state
+ORDER BY 
+    record_count DESC
+LIMIT 10;
+
+
+-- Bonus Question: Compare the #1 popular names of 2014 and 2015
+WITH top_2014 AS (
+    SELECT name, '2014' AS year
+    FROM `babynames.names_2014`
+    ORDER BY count DESC
+    LIMIT 1
+),
+top_2015 AS (
+    SELECT name, '2015' AS year
+    FROM `babynames.names_2015`
+    ORDER BY count DESC
+    LIMIT 1
+)
+SELECT * FROM top_2014
+UNION ALL
+SELECT * FROM top_2015;
